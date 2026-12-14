@@ -1,6 +1,6 @@
 # Language, units, and formats reference
 
-This reference describes the two modeling dialects, semantic selectors, topic extensions, units, and file formats in this checkout. For the compiled spec, run `sculta spec` with the binary you use to evaluate scripts.
+Authoritative specification for Sculta's two modeling dialects, semantic selectors, progressive topic extensions, unit system, and import/export formats (`v0.4.7`). For the exact live compiled prompt text, run `sculta spec` or `npx sculta-3d spec`.
 
 ## Coordinate system and evaluation rules
 
@@ -52,7 +52,7 @@ apples = sphere(0.04, at=[(0.3 * rand(i, 1), 0.2 * rand(i, 2), 0.04) for i in ra
 
 ## Core `Sculta-Pipe` primitives
 
-> **Using npm `sculta-3d@0.4.6`?** The published WASM package predates the `rings` keyword for `sphere` and `torus`. Check the signatures with `npx sculta-3d@0.4.6 spec`. If you see `unknown keyword argument 'rings'`, omit `rings` to use the default resolution. For example, `sphere(1, segs=6)` uses 12 latitude bands, so it produces more faces than the four-band example below. For explicit control, use a build whose spec lists `rings` for the primitive.
+> **npm compatibility:** The `sphere` and `torus` examples with `rings` require `sculta-3d@0.4.7` or later. On `0.4.6`, omit `rings` to use the default resolution. With `segs=6`, both shapes then have 72 faces instead of 24. Run `sculta spec` with the same executable you use for `eval` to check the supported arguments.
 
 | Primitive | Signature | Notes |
 | --- | --- | --- |
